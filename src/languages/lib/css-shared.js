@@ -352,6 +352,9 @@ export const SCOPE_AT_RULE = (hljs, modes, {
 // Sorting, then reversing makes sure longer attributes/elements like
 // `font-weight` are matched fully instead of getting false positives on say `font`
 
+// Code-unit comparison, identical to the default sort order
+const compareStrings = (a, b) => (a < b ? -1 : (a > b ? 1 : 0));
+
 export const MEDIA_FEATURES = [
   'any-hover',
   'any-pointer',
@@ -390,7 +393,7 @@ export const MEDIA_FEATURES = [
   'max-width',
   'min-height',
   'max-height'
-].sort().reverse();
+].sort(compareStrings).reverse();
 
 // https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes
 export const PSEUDO_CLASSES = [
@@ -453,7 +456,7 @@ export const PSEUDO_CLASSES = [
   'valid',
   'visited',
   'where' // where()
-].sort().reverse();
+].sort(compareStrings).reverse();
 
 const DETAIL_AND_FORM_CONTROL_PSEUDO_ELEMENTS = [
   'checkmark',
@@ -489,7 +492,7 @@ export const PSEUDO_ELEMENTS = [
   'view-transition-image-pair',
   'view-transition-old',
   'view-transition-new',
-].sort().reverse();
+].sort(compareStrings).reverse();
 
 export const ATTRIBUTES = [
   'accent-color',
@@ -1020,7 +1023,7 @@ export const ATTRIBUTES = [
   'y',
   'z-index',
   'zoom'
-].sort().reverse();
+].sort(compareStrings).reverse();
 
 const COUNTER_STYLE_DESCRIPTORS = [
   'additive-symbols', 'fallback', 'negative', 'pad', 'prefix',
@@ -1070,7 +1073,7 @@ export const COUNTER_STYLE_AT_RULE = (hljs, modes, { lineComments = false } = {}
 };
 
 // some grammars use them all as a single group
-export const PSEUDO_SELECTORS = PSEUDO_CLASSES.concat(PSEUDO_ELEMENTS).sort().reverse();
+export const PSEUDO_SELECTORS = PSEUDO_CLASSES.concat(PSEUDO_ELEMENTS).sort(compareStrings).reverse();
 
 export const STATE_PSEUDO_CLASS_PATTERN = '(?:modal|open|popover-open)(?![\\w-])|state(?=\\()';
 // Consume a custom declaration's colon before trying a state selector.
