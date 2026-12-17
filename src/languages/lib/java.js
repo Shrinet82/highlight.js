@@ -3,7 +3,7 @@
 var decimalDigits = '[0-9](_*[0-9])*';
 var frac = `\\.(${decimalDigits})`;
 var hexDigits = '[0-9a-fA-F](_*[0-9a-fA-F])*';
-export var NUMERIC = {
+export const NUMERIC = {
   className: 'number',
   variants: [
     // DecimalFloatingPointLiteral
