@@ -53,7 +53,7 @@ export default function(hljs) {
     'Desktop Action\\s+[A-Za-z0-9_-]+'
   ];
 
-  SECTIONS.sort().reverse();
+  SECTIONS.sort((a, b) => a.localeCompare(b)).reverse();
 
   const SECTION = {
     scope: 'section',
