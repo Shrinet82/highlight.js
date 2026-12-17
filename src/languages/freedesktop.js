@@ -86,7 +86,7 @@ export default function(hljs) {
   const KEY_VALUE = {
     begin: regex.concat(
       /^[A-Za-z0-9_-]+(\[[A-Za-z0-9_@.]+\])?/,
-      regex.lookahead(/\s*=/)
+      regex.lookahead(/[ \t]*=/)
     ),
     beginScope: 'attr',
     end: /$/,
