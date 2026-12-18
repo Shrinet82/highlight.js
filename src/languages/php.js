@@ -24,7 +24,7 @@ export default function(hljs) {
     NOT_PERL_ETC);
   // Will not detect camelCase classes
   const PASCAL_CASE_CLASS_NAME_RE = regex.concat(
-    /(\\?[A-Z][a-z0-9_\x7f-\xff]+|\\?[A-Z]+(?=[A-Z][a-z0-9_\x7f-\xff])){1,}/,
+    /(\\?[A-Z]+(?:[a-z0-9_\x7f-\xff]+|(?=[A-Z][a-z0-9_\x7f-\xff])))+/,
     NOT_PERL_ETC);
   const UPCASE_NAME_RE = regex.concat(
     /[A-Z]+/,
@@ -66,7 +66,7 @@ export default function(hljs) {
 
   const HEREDOC = {
     begin: /<<<[ \t]*(?:(\w+)|"(\w+)")\n/,
-    end: /[ \t]*(\w+)\b/,
+    end: /[ \t]*(?=(\w+)\b)\1/,
     contains: hljs.QUOTE_STRING_MODE.contains.concat(SUBST),
     'on:begin': (m, resp) => { resp.data._beginMatch = m[1] || m[2]; },
     'on:end': (m, resp) => { if (resp.data._beginMatch !== m[1]) resp.ignoreMatch(); },
@@ -74,7 +74,7 @@ export default function(hljs) {
 
   const NOWDOC = hljs.END_SAME_AS_BEGIN({
     begin: /<<<[ \t]*'(\w+)'\n/,
-    end: /[ \t]*(\w+)\b/,
+    end: /[ \t]*(?=(\w+)\b)\1/,
   });
   // list of valid whitespaces because non-breaking space might be part of a IDENT_RE
   const WHITESPACE = '[ \t\n]';
