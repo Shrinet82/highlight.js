@@ -117,7 +117,7 @@ export default function(hljs) {
       regex.either(...OBJECT_TYPES),
       /\s+/,
       /\d+/,
-      /\s+(?=[^\s])/,
+      /\s+(?=\S)/,
       /.*/,
       /$/
     ],
@@ -131,7 +131,7 @@ export default function(hljs) {
   };
 
   const PROPERTY = {
-    match: /[\w]+(?=\=)/,
+    match: /\b\w+(?==)/,
     scope: "attribute",
     relevance: 0
   };
