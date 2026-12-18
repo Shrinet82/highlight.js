@@ -22,7 +22,7 @@ export default function(hljs) {
         // echo /path/to/home > t.exe
         begin: /^\s{0,3}[./~\w\d[\]()@-]*[>%$#][ ]?/,
         starts: {
-          end: /[^\\](?=\s*$)/,
+          end: /(?:[^\\\s](?=\s*$)|^\s(?=\s*$))/,
           subLanguage: 'bash'
         }
       }
