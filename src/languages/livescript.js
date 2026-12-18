@@ -189,7 +189,7 @@ export default function(hljs) {
       { match: [
         /class\s+/,
         JS_IDENT_RE,
-        /\s+extends\s+/,
+        /[ \t\n]+extends[ \t\n]+/,
         JS_IDENT_RE
       ] },
       { match: [
