@@ -20,7 +20,7 @@ export default function(hljs) {
   /**
    * Regex for detecting a function call following an identifier.
    */
-  const TRAILING_PAREN_REGEX = /[^\S\r\n]*\(/;
+  const TRAILING_PAREN_REGEX = /[ \t]*\(/;
 
   const WHITESPACE = {
     match: /\s+/,
@@ -140,7 +140,7 @@ export default function(hljs) {
   });
   const ESCAPED_NEWLINE = (rawDelimiter = "") => ({
     className: 'subst',
-    match: concat(/\\/, rawDelimiter, /[\t ]*(?:[\r\n]|\r\n)/)
+    match: concat(/\\/, rawDelimiter, /[ \t]*\n/)
   });
   const INTERPOLATION = (rawDelimiter = "") => ({
     className: 'subst',
@@ -296,7 +296,7 @@ export default function(hljs) {
         relevance: 0
       },
       { // Protocol composition
-        match: concat(/\s+&\s+/, lookahead(Swift.typeIdentifier)),
+        match: concat(/\s+(?=&)&\s+/, lookahead(Swift.typeIdentifier)),
         relevance: 0
       }
     ]
@@ -318,7 +318,7 @@ export default function(hljs) {
   // https://docs.swift.org/swift-book/ReferenceManual/Expressions.html#ID552
   // Prevents element names from being highlighted as keywords.
   const TUPLE_ELEMENT_NAME = {
-    match: concat(Swift.identifier, /\s*:/),
+    match: concat(Swift.identifier, negativeLookahead(Swift.identifierCharacter), /\s*:/),
     keywords: "_|0",
     relevance: 0
   };
@@ -355,8 +355,8 @@ export default function(hljs) {
   };
   const FUNCTION_PARAMETER_NAME = {
     begin: either(
-      lookahead(concat(Swift.identifier, /\s*:/)),
-      lookahead(concat(Swift.identifier, /\s+/, Swift.identifier, /\s*:/))
+      lookahead(concat(Swift.identifier, negativeLookahead(Swift.identifierCharacter), /\s*:/)),
+      lookahead(concat(Swift.identifier, negativeLookahead(Swift.identifierCharacter), /\s+/, Swift.identifier, negativeLookahead(Swift.identifierCharacter), /\s*:/))
     ),
     end: /:/,
     relevance: 0,
