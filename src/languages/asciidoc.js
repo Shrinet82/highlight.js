@@ -38,7 +38,7 @@ export default function(hljs) {
       className: 'strong',
       begin: regex.concat(
         /\*\*/,
-        /((\*(?!\*)|\\[^\n]|[^*\n\\])+\n)+/,
+        /((\*(?!\*)|\\[^\n]|[^*\n\\])+(?=\n)\n)+/,
         /(\*(?!\*)|\\[^\n]|[^*\n\\])*/,
         /\*\*/
       ),
@@ -54,7 +54,7 @@ export default function(hljs) {
     {
       className: 'strong',
       // must not precede or follow a word character
-      begin: /\*[^\s]([^\n]+\n)+([^\n]+)\*/
+      begin: /\*[^\s]([^\n]+(?=\n)\n)+([^\n]+)\*/
     }
   ];
   const EMPHASIS = [
@@ -68,7 +68,7 @@ export default function(hljs) {
       className: 'emphasis',
       begin: regex.concat(
         /__/,
-        /((_(?!_)|\\[^\n]|[^_\n\\])+\n)+/,
+        /((_(?!_)|\\[^\n]|[^_\n\\])+(?=\n)\n)+/,
         /(_(?!_)|\\[^\n]|[^_\n\\])*/,
         /__/
       ),
@@ -84,7 +84,7 @@ export default function(hljs) {
     {
       className: 'emphasis',
       // must not precede or follow a word character
-      begin: /_[^\s]([^\n]+\n)+([^\n]+)_/
+      begin: /_[^\s]([^\n]+(?=\n)\n)+([^\n]+)_/
     },
     // inline constrained emphasis using single quote (legacy)
     {
