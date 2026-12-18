@@ -160,7 +160,7 @@ export default function(hljs) {
 
   // Angle-bracket resource (e.g. `#include <header.h>`, `#embed <data.bin>`):
   // at least one char, never contains `>`, never spans a line.
-  const PP_ANGLE_RESOURCE = /<[^>\n]+>/;
+  const PP_ANGLE_RESOURCE = /<(?=[^>\n]*>)[^>\n]+>/;
 
   // Scoping the angle-bracket header rule to `#include` keeps
   // the greedy `<...>` match from eating a `>` that belongs to the body of
