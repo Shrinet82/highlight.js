@@ -150,7 +150,7 @@ export default function(hljs) {
       { match: [
         /(class|interface)\s+/,
         IDENT_RE,
-        /\s+(extends|implements)\s+/,
+        /\s+(?:extends|implements)\s+/,
         IDENT_RE
       ] },
       { match: [
