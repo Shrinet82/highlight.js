@@ -119,7 +119,7 @@ export default function(hljs) {
       STRINGS,
       {
         scope: 'string',
-        begin: /<.*?>/
+        begin: /<[^>\n]*>/
       },
       C_LINE_COMMENT_MODE,
       hljs.C_BLOCK_COMMENT_MODE
@@ -563,7 +563,7 @@ export default function(hljs) {
       /\b/,
       `(?!${RESERVED_KEYWORD_RE}\\b)`,
       hljs.IDENT_RE,
-      regex.lookahead(/(<[^<>]+>|)\s*\(/))
+      regex.lookahead(/(?:<[^<>]+>)?\s*\(/))
   };
 
   const EXPRESSION_CONTAINS = [
