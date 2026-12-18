@@ -556,7 +556,7 @@ export default function(hljs) {
       {
         /* matches a reference to a range of cells */
         className: 'symbol',
-        begin: /[A-Z]{0,2}\d*:[A-Z]{0,2}\d*/,
+        begin: /[A-Z]?[A-Z]?\d*:[A-Z]?[A-Z]?\d*/,
         relevance: 0
       },
       hljs.BACKSLASH_ESCAPE,
