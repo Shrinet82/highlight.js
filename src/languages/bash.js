@@ -96,7 +96,7 @@ export default function(hljs) {
     end: /\)\)/,
     contains: [
       {
-        begin: /\d+#[0-9a-f]+/,
+        begin: /(?<!\d)\d+#[0-9a-f]+/,
         className: "number"
       },
       hljs.NUMBER_MODE,
