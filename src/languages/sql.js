@@ -617,7 +617,7 @@ export default function(hljs) {
   };
 
   const FUNCTION_CALL = {
-    match: regex.concat(/\b/, regex.either(...FUNCTIONS), /\s*\(/),
+    match: regex.concat(/\b/, regex.either(...FUNCTIONS), /\b\s*\(/),
     relevance: 0,
     keywords: { built_in: FUNCTIONS }
   };
