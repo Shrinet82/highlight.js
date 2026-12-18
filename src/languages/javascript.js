@@ -273,7 +273,7 @@ export default function(hljs) {
   const PARAMS_CONTAINS = SUBST_AND_COMMENTS.concat([
     // eat recursive parens in sub expressions
     {
-      begin: /(\s*)\(/,
+      begin: /(?=(\s*)\()\1\(/,
       end: /\)/,
       keywords: KEYWORDS,
       contains: ["self"].concat(SUBST_AND_COMMENTS)
@@ -282,7 +282,7 @@ export default function(hljs) {
   const PARAMS = {
     className: 'params',
     // convert this to negative lookbehind in v12
-    begin: /(\s*)\(/, // to match the parms with
+    begin: /(?=(\s*)\()\1\(/, // to match the parms with
     end: /\)/,
     excludeBegin: true,
     excludeEnd: true,
@@ -369,14 +369,14 @@ export default function(hljs) {
           /function/,
           /\s+/,
           IDENT_RE,
-          /(?=\s*\()/
+          /(?=(\s*)\()/
         ]
       },
       // anonymous function
       {
         match: [
           /function/,
-          /\s*(?=\()/
+          /(?=(\s*)\()\1/
         ]
       }
     ],
@@ -408,7 +408,7 @@ export default function(hljs) {
         "import",
         "await",
       ].map(x => `${x}\\s*\\(`)),
-      IDENT_RE, regex.lookahead(/\s*\(/)),
+      IDENT_RE, regex.lookahead(/(?=(\s*)\()/)),
     className: "title.function",
     relevance: 0
   };
@@ -533,7 +533,7 @@ export default function(hljs) {
                     skip: true
                   },
                   {
-                    begin: /(\s*)\(/,
+                    begin: /(?=(\s*)\()\1\(/,
                     end: /\)/,
                     excludeBegin: true,
                     excludeEnd: true,
