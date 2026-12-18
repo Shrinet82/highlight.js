@@ -376,12 +376,12 @@ export default function(hljs) {
     ],
     variants: [
       {
-        begin: /\w*"""/,
+        begin: /(?:\b\w+)?"""/,
         end: /"""\w*/,
         relevance: 10
       },
       {
-        begin: /\w*"/,
+        begin: /(?:\b\w+)?"/,
         end: /"\w*/
       }
     ]
