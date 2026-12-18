@@ -274,14 +274,14 @@ export default function(hljs) {
   const IDENT = hljs.IDENT_RE;
   const FUNC_NAME = { variants: [
     {
-      match: regex.concat(regex.either(...BUILT_INS), regex.lookahead(/\s*\(/)),
+      match: regex.concat(regex.either(...BUILT_INS), regex.lookahead(/\s*?\(/)),
       className: "built_in"
     },
     {
       relevance: 0,
       match: regex.concat(
         /\b(?!for|if|while)/,
-        IDENT, regex.lookahead(/\s*\(/)),
+        IDENT, regex.lookahead(/\s*?\(/)),
       className: "title.function"
     }
   ] };
