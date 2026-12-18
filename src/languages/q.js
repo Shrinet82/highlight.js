@@ -9,7 +9,7 @@ Category: enterprise, functional, database
 
 export default function(hljs) {
   const KEYWORDS = {
-    $pattern: /(`?)[A-Za-z0-9_]+\b/,
+    $pattern: /(`?)[A-Za-z0-9_]+/,
     keyword:
       'do while select delete by update from',
     literal:
