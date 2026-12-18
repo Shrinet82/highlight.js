@@ -112,7 +112,7 @@ export default function(hljs) {
         keywords: {
           $pattern: /[a-z-]+/,
           keyword: AT_MODIFIERS,
-          attribute: css.MEDIA_FEATURES.join(" ")
+          attribute: css.MEDIA_FEATURES
         },
         contains: [
           hljs.C_LINE_COMMENT_MODE,
@@ -126,8 +126,8 @@ export default function(hljs) {
             scope: 'built_in'
           },
           {
-            begin: /[a-z-]+(?=:)/,
-            className: "attribute"
+            begin: /[a-z-]+(?![a-z-])(?=:)/,
+            scope: "attribute"
           },
           VARIABLE,
           hljs.QUOTE_STRING_MODE,
