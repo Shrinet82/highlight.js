@@ -114,7 +114,7 @@ export default function(hljs) {
                 scope: 'built_in'
               },
               {
-                begin: /[a-z-]+(?=:)/,
+                begin: /(?=[a-z-]+:)[a-z-]+/,
                 className: "attribute"
               },
               ...STRINGS,
