@@ -24,13 +24,13 @@ export default function(hljs) {
       // Per CommonMark §4.5, a closing fence must be at least as long (>=) as
       // the opening fence; shorter fences inside are content, longer ones close it.
       {
-        begin: /(`{3,})(?=[^`])/,
+        begin: /(?=(`{3,})[^`])\1/,
         end: /(`{3,})[ ]*/,
         'on:begin': (m, resp) => { resp.data._beginLen = m[1].length; },
         'on:end': (m, resp) => { if (m[1].length < resp.data._beginLen) resp.ignoreMatch(); }
       },
       {
-        begin: /(~{3,})(?=[^~])/,
+        begin: /(?=(~{3,})[^~])\1/,
         end: /(~{3,})[ ]*/,
         'on:begin': (m, resp) => { resp.data._beginLen = m[1].length; },
         'on:end': (m, resp) => { if (m[1].length < resp.data._beginLen) resp.ignoreMatch(); }
