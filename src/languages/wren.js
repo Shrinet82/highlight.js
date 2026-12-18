@@ -81,7 +81,7 @@ export default function(hljs) {
   ];
   const FUNCTION = {
     relevance: 0,
-    match: regex.concat(/\b(?!(if|while|for|else|super)\b)/, IDENT_RE, /(?=\s*[({])/),
+    match: regex.concat(/\b(?!(if|while|for|else|super)\b)/, IDENT_RE, /(?!\w)(?=\s*(?!\s)[({])/),
     className: "title.function"
   };
   const FUNCTION_DEFINITION = {
@@ -90,7 +90,7 @@ export default function(hljs) {
         regex.concat(/\b(?!(if|while|for|else|super)\b)/, IDENT_RE),
         regex.either(...OPERATORS)
       ),
-      /(?=\s*\([^)]+\)\s*\{)/),
+      /(?!\w)(?=\s*(?!\s)\([^)]{1,}\)\s*(?!\s)\{)/),
     className: "title.function",
     starts: { contains: [
       {
@@ -111,7 +111,7 @@ export default function(hljs) {
       { match: [
         /class\s+/,
         IDENT_RE,
-        /\s+is\s+/,
+        /\s+(?!\s)is\s+(?!\s)/,
         IDENT_RE
       ] },
       { match: [
@@ -233,7 +233,7 @@ export default function(hljs) {
       "\\b(?!",
       ALL_KWS.join("|"),
       "\\b)",
-      /[a-zA-Z_]\w*(?:[?!]|\b)/
+      /[a-zA-Z_]\w*(?!\w)(?:[?!]|\b)/
     ),
     className: "variable"
   };
@@ -246,7 +246,7 @@ export default function(hljs) {
       {
         begin: [
           /#!?/,
-          /[A-Za-z_]+(?=\()/
+          /[A-Za-z_]+(?![A-Za-z_])(?=\()/
         ],
         beginScope: {
           // 2: "attr"
