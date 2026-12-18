@@ -37,8 +37,8 @@ export default function(hljs) {
   https://wltools.github.io/LanguageSpec/Specification/Syntax/Number-representations/
    */
   const BASE_RE = /([2-9]|[1-2]\d|[3][0-5])\^\^/;
-  const BASE_DIGITS_RE = /(\w*\.\w+|\w+\.\w*|\w+)/;
-  const NUMBER_RE = /(\d*\.\d+|\d+\.\d*|\d+)/;
+  const BASE_DIGITS_RE = /(?:\w+(?:\.\w*)?|\.\w+)/;
+  const NUMBER_RE = /(?:\d+(?:\.\d*)?|\.\d+)/;
   const BASE_NUMBER_RE = regex.either(regex.concat(BASE_RE, BASE_DIGITS_RE), NUMBER_RE);
 
   const ACCURACY_RE = /``[+-]?(\d*\.\d+|\d+\.\d*|\d+)/;
@@ -91,7 +91,7 @@ export default function(hljs) {
   const PATTERNS = {
     className: 'pattern',
     relevance: 0,
-    begin: /([a-zA-Z$][a-zA-Z0-9$]*)?_+([a-zA-Z$][a-zA-Z0-9$]*)?/
+    begin: /(?:[a-zA-Z$][a-zA-Z0-9$]*_+|_+)(?:[a-zA-Z$][a-zA-Z0-9$]*)?/
   };
 
   const SLOTS = {
