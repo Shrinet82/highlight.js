@@ -174,7 +174,7 @@ export default function(hljs) {
   };
   const FUNCTION_DEFINITION = {
     className: 'function',
-    begin: /[a-z][^\n]*->/,
+    begin: /[a-z](?:[^-\n]|-(?!>))*->/,
     returnBegin: true,
     end: /->/,
     contains: [
