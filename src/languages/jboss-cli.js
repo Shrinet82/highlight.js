@@ -8,7 +8,7 @@
 
 export default function(hljs) {
   const PARAM = {
-    begin: /[\w-]+ *=/,
+    begin: /[\w-]+(?![\w-]) *=/,
     returnBegin: true,
     relevance: 0,
     contains: [
