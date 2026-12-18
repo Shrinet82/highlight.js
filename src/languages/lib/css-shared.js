@@ -80,8 +80,9 @@ export const MODES = (hljs) => {
       begin: /\b[Uu]\+[0-9A-Fa-f][0-9A-Fa-f?]{0,5}(-[0-9A-Fa-f][0-9A-Fa-f]{0,5})?/
     },
     FUNCTION_DISPATCH: {
-      className: "built_in",
-      begin: /[\w-]+(?=\()/
+      scope: "built_in",
+      // The negative lookahead prevents backtracking through the identifier.
+      begin: /[\w-]+(?![\w-])(?=\()/
     },
     // url() and Less data-uri() take a quoted string or an unquoted URL token.
     // The name is scoped here so it is not eaten before FUNCTION_DISPATCH, and
@@ -293,7 +294,7 @@ export const FONT_FEATURE_AT_RULE = (hljs, { lineBounded = false } = {}) => ({
     hljs.regex.concat(
       /@/,
       '(?:' + FONT_FEATURE_AT_RULES.join('|') + ')',
-      /(?!\s*[:(])(?=[\s{]|\/\*|$)/
+      /(?!\s*(?!\s)[:(])(?=[\s{]|\/\*|$)/
     )
   ),
   beginScope: 'keyword',
