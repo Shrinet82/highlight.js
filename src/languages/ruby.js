@@ -11,12 +11,7 @@ export default function(hljs) {
   const regex = hljs.regex;
   const RUBY_METHOD_RE = '([a-zA-Z_]\\w*[!?=]?|[-+~]@|<<|>>|=~|===?|<=>|[<>]=?|\\*\\*|[-/+%^&*~`|]|\\[\\]=?)';
   // TODO: move concepts like CAMEL_CASE into `modes.js`
-  const CLASS_NAME_RE = regex.either(
-    /\b([A-Z]+[a-z0-9]+)+/,
-    // ends in caps
-    /\b([A-Z]+[a-z0-9]+)+[A-Z]+/,
-  )
-  ;
+  const CLASS_NAME_RE = /\b([A-Z]+[a-z0-9]+)+/;
   const CLASS_NAME_WITH_NAMESPACE_RE = regex.concat(CLASS_NAME_RE, /(::\w+)*/)
   // very popular ruby built-ins that one might even assume
   // are actual keywords (despite that not being the case)
@@ -187,7 +182,7 @@ export default function(hljs) {
         // positive (auto-detect, etc.)
         begin: regex.concat(
           /<<[-~]?'?/,
-          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?\s*\1\b/)
+          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:(?![^\S\n]*\1\b)[^\n]*\n)*[^\S\n]*\1\b/)
         ),
         contains: [
           hljs.END_SAME_AS_BEGIN({
