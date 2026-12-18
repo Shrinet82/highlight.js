@@ -113,7 +113,7 @@ export function startsWith(re, lexeme) {
 // incorrect parse, it also matches the constructs where the meaning of
 // parentheses, escapes, or capture counting changes.
 const BACKREF_RE = new RegExp(either(
-  /\[(?:[^\\\]]|\\.)*\]/, // a character class, inside which ( and \ lose their meaning
+  /\[(?:\\.|[^\\\]])*\]/, // a character class, inside which ( and \ lose their meaning
   /\(\?<(?![=!])[^>]+>/, // a named capture group `(?<name>` (not a lookbehind `(?<=` / `(?<!`)
   /\(\?'[^']+'/, // a named capture group `(?'name'`
   /\(\??/, // an opening parenthesis, capturing or non-capturing / lookahead
