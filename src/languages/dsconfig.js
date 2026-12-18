@@ -19,7 +19,7 @@ export default function(hljs) {
   };
   const UNQUOTED_PROPERTY = {
     className: 'string',
-    begin: /[\w\-?]+:\w+/,
+    begin: /[\w?-]+?(?=:\w):\w+/,
     end: /\W/,
     relevance: 0
   };
