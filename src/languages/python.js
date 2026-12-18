@@ -8,7 +8,8 @@ Category: common
 export default function(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[\p{XID_Start}_]\p{XID_Continue}*/u;
-  const MODULE_PATH = regex.concat(IDENT_RE, '(?:', /[ \t]*\.[ \t]*/, IDENT_RE, ')*');
+  const MODULE_IDENT = regex.concat(IDENT_RE, regex.negativeLookahead(/[\p{XID_Continue}]/u));
+  const MODULE_PATH = regex.concat(MODULE_IDENT, '(?:', /[ \t]*\.[ \t]*/, MODULE_IDENT, ')*');
   const IMPORT_FROM = regex.concat(
     /[ \t]*/,
     regex.either(
@@ -515,7 +516,7 @@ export default function(hljs) {
         match: [
           /\./,
           IDENT_RE,
-          /(?=\s*\()/
+          /(?=\s*(?!\s)\()/
         ],
         scope: {
           2: "title.function.invoke"
@@ -525,7 +526,7 @@ export default function(hljs) {
         match: [
           /\./,
           IDENT_RE,
-          /(?!\s*[\(\[])/
+          /(?!\s*(?!\s)[\(\[])/
         ],
         scope: {
           2: "property"
@@ -550,8 +551,8 @@ export default function(hljs) {
           {
             match: [
               /\bclass/, /\s+/,
-              IDENT_RE, /\s*/,
-              /\(\s*/, IDENT_RE,/\s*\)/
+              IDENT_RE, /\s*(?!\s)/,
+              /\(\s*(?!\s)/, IDENT_RE,/\s*(?!\s)\)/
             ],
           },
           {
