@@ -204,7 +204,7 @@ export default function(hljs) {
   const RAW_STRING = {
     scope: 'string',
     beforeMatch: /(?:^|[^#])/, // start only at the first hash in a run
-    match: /#+("+)(?!")[\s\S]*?\1(?!")/
+    match: /#+("+)(?!")(?:(?!\1(?!"))[\s\S])*\1(?!")/
   };
   const INTERPOLATED_DOUBLE_STRING = {
     scope: 'string',
