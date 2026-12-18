@@ -12,7 +12,7 @@ import * as css from "./lib/css-shared.js";
 export default function(hljs) {
   const modes = css.MODES(hljs);
   const { concat, either, lookahead } = hljs.regex;
-  const trivia = /(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\r\n]*(?=[\r\n]))/;
+  const trivia = /(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*(?=[\r\n]))/;
   const block = lookahead(concat(trivia, '*', /\{/));
 
   const AT_MODIFIERS = "and or not only";
@@ -83,9 +83,9 @@ export default function(hljs) {
   const COMPACT_SELECTOR = {
     begin: regex.concat(
       /^[ \t]*[.#]/,
-      // No star before the lookahead: a starred ident here overlaps the scan
-      // and the ReDoS check flags it. The name is matched again in contains.
-      /(?=[A-Za-z_\\-][^>\n+~{]*[>+~][^{\n]*{)/
+      // Keep each lookahead independent so the selector scan has no overlapping
+      // repetitions. The name is matched again in contains.
+      /(?=[A-Za-z_\\-])(?=[^>\n+~{]*[>+~])(?=[^{\n]*{)/
     ),
     returnBegin: true,
     end: /(?={)/,
@@ -344,7 +344,7 @@ export default function(hljs) {
       // Custom property declarations have a value, unlike bare references.
       {
         scope: 'attr',
-        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t]*:)/),
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?![A-Za-z0-9_-])(?=[ \t]*:)/),
         starts: {
           end: /;|$|(?=})/,
           contains: [
