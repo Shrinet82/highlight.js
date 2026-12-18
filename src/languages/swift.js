@@ -140,7 +140,7 @@ export default function(hljs) {
   });
   const ESCAPED_NEWLINE = (rawDelimiter = "") => ({
     className: 'subst',
-    match: concat(/\\/, rawDelimiter, /[\t ]*(?:[\r\n]|\r\n)/)
+    match: concat(/\\/, rawDelimiter, /[\t ]*[\r\n]/)
   });
   const INTERPOLATION = (rawDelimiter = "") => ({
     className: 'subst',
