@@ -159,7 +159,7 @@ export default function(hljs) {
       },
       {
         scope: 'meta.preprocessor',
-        begin: /\s*#/,
+        begin: /(?=(\s*#))\1/,
         end: '$',
         keywords: { keyword: 'if else elseif endif end then' }
       },
