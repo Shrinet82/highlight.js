@@ -21,7 +21,7 @@ export const SHEBANG = (opts = {}) => {
   if (opts.binary) {
     opts.begin = regex.concat(
       beginShebang,
-      /.*\b/,
+      /.*?(?=\b)/,
       opts.binary,
       /\b.*/);
   }
@@ -99,8 +99,8 @@ export const COMMENT = function(begin, end, modeOptions = {}) {
     "it",
     "on",
     // note: this is not an exhaustive list of contractions, just popular ones
-    /[A-Za-z]+['](d|ve|re|ll|t|s|n)/, // contractions - can't we'd they're let's, etc
-    /[A-Za-z]+[-][a-z]+/, // `no-way`, etc.
+    /[A-Za-z]+(?=['])['](d|ve|re|ll|t|s|n)/, // contractions - can't we'd they're let's, etc
+    /[A-Za-z]+(?=-)[-][a-z]+/, // `no-way`, etc.
     /[A-Za-z][a-z]{2,}/ // allow capitalized words at beginning of sentences
   );
   // looking like plain text, more likely to be a comment
