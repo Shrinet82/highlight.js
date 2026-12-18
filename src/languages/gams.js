@@ -80,7 +80,7 @@ export default function(hljs) {
   };
   const COMMENT_WORD = /[a-z0-9&#*=?@\\><:,()$[\]_.{}!+%^-]+/;
   const DESCTEXT = { // Parameter/set/variable description text
-    begin: /[a-z][a-z0-9_]*(\([a-z0-9_, ]*\))?[ \t]+/,
+    begin: /[a-z][a-z0-9_]*(?:\((?=([a-z0-9_, ]*)\))\1\))?[ \t]+/,
     excludeBegin: true,
     end: '$',
     endsWithParent: true,
