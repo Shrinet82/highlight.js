@@ -226,7 +226,7 @@ export default function(hljs) {
           hljs.inherit(hljs.QUOTE_STRING_MODE, { className: 'string' }),
           {
             className: 'string',
-            begin: /<.*?>/,
+            begin: /<[^>\n]*>/,
             end: /$/,
             illegal: '\\n'
           },
