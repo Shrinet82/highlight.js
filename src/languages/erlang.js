@@ -82,14 +82,14 @@ export default function(hljs) {
   };
   const TRIPLE_QUOTE = {
     scope: 'string',
-    match: /"""("*)(?!")[\s\S]*?"""\1/,
+    match: /"""("*)(?!")(?:(?!"""\1)[\s\S])*"""\1/,
   };
 
   const SIGIL = {
     scope: 'string',
     contains: [ hljs.BACKSLASH_ESCAPE ],
     variants: [
-      {match: /~\w?"""("*)(?!")[\s\S]*?"""\1/},
+      {match: /~\w?"""("*)(?!")(?:(?!"""\1)[\s\S])*"""\1/},
       {begin: /~\w?\(/, end: /\)/},
       {begin: /~\w?\[/, end: /\]/},
       {begin: /~\w?{/, end: /}/},
