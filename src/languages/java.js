@@ -161,7 +161,7 @@ export default function(hljs) {
           contains: [
             {
               // eat up @'s in emails to prevent them to be recognized as doctags
-              begin: /\w+@/,
+              begin: /[A-Za-z0-9_]+@/,
               relevance: 0
             },
             {
@@ -245,7 +245,7 @@ export default function(hljs) {
           JAVA_IDENT_RE,
           regex.concat(TYPE_ARGS_OPTIONAL_RE, ARRAY_BRACKETS_OPTIONAL_RE, /\s+/),
           JAVA_IDENT_RE,
-          /\s*(?=\()/
+          /(?=\()|\s+(?=\()/
         ],
         className: {
           1: "type",
