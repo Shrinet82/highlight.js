@@ -81,7 +81,7 @@ export default function(hljs) {
       },
       {
         scope: "symbol",
-        begin: regex.concat(GQL_NAME, regex.lookahead(/\s*:/)),
+        begin: regex.concat(GQL_NAME, /(?![_0-9A-Za-z])/, regex.lookahead(/\s*(?!\s):/)),
         relevance: 0
       }
     ],
