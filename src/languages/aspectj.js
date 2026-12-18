@@ -106,7 +106,7 @@ export default function(hljs) {
           contains: [
             {
               // eat up @'s in emails to prevent them to be recognized as doctags
-              begin: /\w+@/,
+              begin: /[A-Za-z0-9_]+@/,
               relevance: 0
             },
             {
@@ -158,7 +158,7 @@ export default function(hljs) {
         illegal: /["\[\]]/,
         contains: [
           {
-            begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /\s*\(/),
+            begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /(?:\s+\(|\()/),
             returnBegin: true,
             contains: [ hljs.UNDERSCORE_TITLE_MODE ]
           }
@@ -174,7 +174,7 @@ export default function(hljs) {
         illegal: /["\[\]]/,
         contains: [
           {
-            begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /\s*\(/),
+            begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /(?:\s+\(|\()/),
             keywords: KEYWORDS.concat(SHORTKEYS),
             relevance: 0
           },
@@ -189,14 +189,14 @@ export default function(hljs) {
       {
         // the function class is a bit different for AspectJ compared to the Java language
         className: 'function',
-        begin: /\w+ +\w+(\.\w+)?\s*\([^\)]*\)\s*((throws)[\w\s,]+)?[\{;]/,
+        begin: /\w+ +\w+(\.\w+)?(?:\s+\(|\()[^\)]*\)(?:\s+|)((throws)[\w\s,]+)?[\{;]/,
         returnBegin: true,
         end: /[{;=]/,
         keywords: KEYWORDS,
         excludeEnd: true,
         contains: [
           {
-            begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /\s*\(/),
+            begin: regex.concat(hljs.UNDERSCORE_IDENT_RE, /(?:\s+\(|\()/),
             returnBegin: true,
             relevance: 0,
             contains: [ hljs.UNDERSCORE_TITLE_MODE ]
