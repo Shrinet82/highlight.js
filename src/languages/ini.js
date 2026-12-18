@@ -33,7 +33,7 @@ export default function(hljs) {
     scope: 'number',
     relevance: 0,
     variants: [
-      { begin: /([+-]+)?[\d]+_[\d_]+/, 'on:begin': VALUE_BOUNDARY_CALLBACK },
+      { begin: /[+-]*[\d]+_[\d_]+/, 'on:begin': VALUE_BOUNDARY_CALLBACK },
       { begin: hljs.NUMBER_RE, 'on:begin': VALUE_BOUNDARY_CALLBACK }
     ]
   };
