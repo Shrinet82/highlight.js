@@ -154,13 +154,13 @@ export default function(hljs) {
       },
       {
         className: 'string',
-        begin: /[a-zA-Z]\w*"/,
+        begin: /[a-zA-Z][a-zA-Z0-9_]*"/,
         end: /"/,
         contains: [ { begin: /""/ } ]
       },
       {
         className: 'string',
-        begin: /([a-zA-Z]\w*)?"""/,
+        begin: /(?:[a-zA-Z][a-zA-Z0-9_]*)?"""/,
         end: /"""/
       },
       hljs.QUOTE_STRING_MODE,
