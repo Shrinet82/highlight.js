@@ -12,7 +12,7 @@ export default function(hljs) {
   const PROPERTY = {
     className: 'attribute',
     begin: /[a-zA-Z-_]+/,
-    end: /\s*:/,
+    end: /(?=(\s*:))\1/,
     excludeEnd: true,
     starts: {
       end: ';',
