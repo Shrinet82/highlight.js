@@ -49,7 +49,12 @@ export default function(hljs) {
   // https://community.bistudio.com/wiki/Functions_Library_(Arma_3)#Adding_a_Function
   const FUNCTION = {
     className: 'title',
-    begin: /[a-zA-Z][a-zA-Z_0-9]*_fnc_[a-zA-Z_0-9]+/
+    begin: /[a-zA-Z][a-zA-Z_0-9]*/,
+    'on:begin': (match, response) => {
+      const name = match[0];
+      const marker = name.lastIndexOf('_fnc_');
+      if (marker === -1 || marker + 5 === name.length) response.ignoreMatch();
+    }
   };
 
   // in SQF strings, quotes matching the start are escaped by adding a consecutive.
@@ -2783,7 +2788,7 @@ export default function(hljs) {
       },
       hljs.inherit(STRINGS, { className: 'string' }),
       {
-        begin: /<[^\n>]*>/,
+        begin: /<(?=[^\n>]*>)/,
         end: /$/,
         illegal: '\\n'
       },
