@@ -7,7 +7,7 @@
 
 const VARIABLE = {
   scope: 'variable',
-  begin: /<[^>\s]+>/
+  begin: /<(?:[^>\s](?!>))*[^>\s]>/
 };
 
 // Leading indent is part of multi-match (unscoped); Gherkin keywords are line-head only.
