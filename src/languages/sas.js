@@ -506,7 +506,7 @@ export default function(hljs) {
         begin: [
           /^\s*/,
           /datalines;|cards;/,
-          /(?:.*\n)+/,
+          /[^\r\n\u2028\u2029]*(?:\n[^\r\n\u2028\u2029]*)*\n/,
           /^\s*;\s*$/
         ],
         className: {
