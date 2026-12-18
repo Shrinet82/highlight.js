@@ -228,7 +228,7 @@ export default function(hljs) {
 
   const CLASS_NAME_RE = regex.concat(
     /\b_?/,
-    /(?:[A-Z]+[a-z0-9]+)+/,
+    /[A-Z]+(?:[a-z0-9]+[A-Z]+)*[a-z0-9]+/,
     regex.optional(/[A-Z]+/),
     /(?![A-Za-z0-9_])/
   );
