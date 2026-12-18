@@ -173,20 +173,20 @@ export default function(hljs) {
   const DEFINES = {
     // ${defines}
     className: 'variable',
-    begin: /\$+\{[\!\w.:-]+\}/
+    begin: /\$+(?!\$)\{[\!\w.:-]+(?![\!\w.:-])\}/
   };
 
   const VARIABLES = {
     // $variables
     className: 'variable',
-    begin: /\$+\w[\w\.]*/,
+    begin: /\$+(?!\$)\w[\w.]*(?![\w.])/,
     illegal: /\(\)\{\}/
   };
 
   const LANGUAGES = {
     // $(language_strings)
     className: 'variable',
-    begin: /\$+\([\w^.:!-]+\)/
+    begin: /\$+(?!\$)\([\w^.:!-]+(?![\w^.:!-])\)/
   };
 
   const PARAMETERS = {
@@ -217,7 +217,7 @@ export default function(hljs) {
   const PLUGINS = {
     // plug::ins
     className: 'title.function',
-    begin: /\w+::\w+/
+    begin: /\w+(?!\w)::\w+(?!\w)/
   };
 
   const STRING = {
