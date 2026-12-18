@@ -81,13 +81,13 @@ export default function(hljs) {
   ];
   const FUNCTION = {
     relevance: 0,
-    match: regex.concat(/\b(?!(if|while|for|else|super)\b)/, IDENT_RE, /(?=\s*[({])/),
+    match: regex.concat(/\b(?!(?:if|while|for|else|super)\b)/, IDENT_RE, /(?!\w)/, /(?=\s*[({])/),
     className: "title.function"
   };
   const FUNCTION_DEFINITION = {
     match: regex.concat(
       regex.either(
-        regex.concat(/\b(?!(if|while|for|else|super)\b)/, IDENT_RE),
+        regex.concat(/\b(?!(?:if|while|for|else|super)\b)/, IDENT_RE, /(?!\w)/),
         regex.either(...OPERATORS)
       ),
       /(?=\s*\([^)]+\)\s*\{)/),
@@ -111,7 +111,7 @@ export default function(hljs) {
       { match: [
         /class\s+/,
         IDENT_RE,
-        /\s+is\s+/,
+        /\s+is(?!\w)\s+/,
         IDENT_RE
       ] },
       { match: [
@@ -246,7 +246,7 @@ export default function(hljs) {
       {
         begin: [
           /#!?/,
-          /[A-Za-z_]+(?=\()/
+          /[A-Za-z_]+(?![A-Za-z_])(?=\()/
         ],
         beginScope: {
           // 2: "attr"
