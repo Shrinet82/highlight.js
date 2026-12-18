@@ -91,7 +91,7 @@ export default function(hljs) {
   // Find QML object. A QML object is a QML identifier followed by { and ends at the matching }.
   // All we really care about is finding IDENT followed by { and just mark up the IDENT and ignore the {.
   const QML_OBJECT = {
-    begin: regex.concat(QML_IDENT_RE, /\s*\{/),
+    begin: regex.concat(QML_IDENT_RE, /\s*(?=\{)/),
     end: /\{/,
     returnBegin: true,
     relevance: 0,
