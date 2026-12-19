@@ -139,7 +139,7 @@ export default function(hljs) {
       { begin: /-(webkit|moz|ms|o)-/ },
       {
         scope: 'attr',
-        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=\s*:)/),
+        begin: /--[A-Za-z0-9_-]+(?=\s*:)/,
         starts: {
           endsWithParent: true,
           contains: PROPERTY_VALUE_MODES
@@ -179,7 +179,8 @@ export default function(hljs) {
         "viewport",
         "host",
         concat("container",
-          negativeLookahead(/\s*(?::|\(\s*\))/),
+          negativeLookahead(/\s*:/),
+          negativeLookahead(/\s*\(\s*\)/),
           lookahead(/[\s(]|\/\*|$/)),
         concat("layer", negativeLookahead(/\s*[:(]/), lookahead(/[\s;{]|\/\*|$/)),
         concat("starting-style", negativeLookahead(/\s*[:(]/), lookahead(/[\s{]|\/[*/]|$/)),
