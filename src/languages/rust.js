@@ -12,7 +12,7 @@ export default function(hljs) {
   const regex = hljs.regex;
   // ============================================
   // Added to support the r# keyword, which is a raw identifier in Rust.
-  const RAW_IDENTIFIER = /(r#)?/;
+  const RAW_IDENTIFIER = /(?:r#)?/;
   const UNDERSCORE_IDENT_RE = regex.concat(RAW_IDENTIFIER, hljs.UNDERSCORE_IDENT_RE);
   const IDENT_RE = regex.concat(RAW_IDENTIFIER, hljs.IDENT_RE);
   // ============================================
@@ -23,7 +23,7 @@ export default function(hljs) {
       /\b/,
       /(?!(?:let|for|while|if|else|match)\b)/,
       IDENT_RE,
-      regex.lookahead(/\s*\(/))
+      regex.lookahead(/(?=(\s*))\1\(/))
   };
   const META_COMMENT = [
     hljs.C_LINE_COMMENT_MODE,
