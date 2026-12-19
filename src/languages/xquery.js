@@ -319,8 +319,12 @@ export default function(hljs) {
     /"(?:[^"\n]|"")*"/,
     /'(?:[^'\n]|'')*'/
   );
-  // Optional space around `=` (`y = "2"`). The name class stops at space and `=`.
-  const ATTR = regex.concat(/\s+[^\s=>"'/]+/, /\s*=\s*/, ATTR_VALUE);
+  // Optional space around `=` (`y = "2"`). Capture the complete attribute in
+  // a lookahead so its internal repetitions cannot backtrack when attributes repeat.
+  const ATTR = regex.concat(
+    /(?=(\s+[^\s=>"'/]+\s*=\s*(?:"(?:[^"\n]|"")*"|'(?:[^'\n]|'')*')))/,
+    /\1/
+  );
   const DIRECT = {
     begin: regex.concat(/<[\w._:-]+/, regex.anyNumberOfTimes(ATTR), /\s*>/),
     end: /(\/[\w._:-]+>)/,
