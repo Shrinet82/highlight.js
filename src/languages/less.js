@@ -139,7 +139,7 @@ export default function(hljs) {
       { begin: /-(webkit|moz|ms|o)-/ },
       {
         scope: 'attr',
-        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=\s*:)/),
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=\s{0,}:)/),
         starts: {
           endsWithParent: true,
           contains: PROPERTY_VALUE_MODES
@@ -174,15 +174,15 @@ export default function(hljs) {
         concat(/(-[a-z]+-)?/, "keyframes"),
         "supports",
         "document",
-        concat("namespace", negativeLookahead(/[\w-]|\s*[:(]/)),
+        concat("namespace", negativeLookahead(/[\w-]|\s{0,}[:(]/)),
         "page",
         "viewport",
         "host",
         concat("container",
-          negativeLookahead(/\s*(?::|\(\s*\))/),
+          negativeLookahead(/\s{0,}(?::|\(\s{0,}\))/),
           lookahead(/[\s(]|\/\*|$/)),
-        concat("layer", negativeLookahead(/\s*[:(]/), lookahead(/[\s;{]|\/\*|$/)),
-        concat("starting-style", negativeLookahead(/\s*[:(]/), lookahead(/[\s{]|\/[*/]|$/)),
+        concat("layer", negativeLookahead(/\s{0,}[:(]/), lookahead(/[\s;{]|\/\*|$/)),
+        concat("starting-style", negativeLookahead(/\s{0,}[:(]/), lookahead(/[\s{]|\/[*/]|$/)),
         { capture: true }
       ),
       /\b/
