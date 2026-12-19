@@ -92,7 +92,7 @@ export default function(hljs) {
 
   const NODE = {
     className: 'title.class',
-    begin: /[a-zA-Z_][a-zA-Z\d_@-]*(?=\s\{)/,
+    begin: /(?=([a-zA-Z_][a-zA-Z\d_@-]*)(?=\s\{))\1/,
     relevance: 0.2
   };
 
@@ -105,7 +105,7 @@ export default function(hljs) {
   // TODO: `attribute` might be the right scope here, unsure
   // I'm not sure if all these key names have semantic meaning or not
   const ATTR_NO_VALUE = {
-    match: /[a-z][a-z-,]+(?=;)/,
+    match: /(?=([a-z][a-z-,]+)(?=;))\1/,
     relevance: 0,
     scope: "attr"
   };
