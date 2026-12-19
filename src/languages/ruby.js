@@ -187,7 +187,7 @@ export default function(hljs) {
         // positive (auto-detect, etc.)
         begin: regex.concat(
           /<<[-~]?'?/,
-          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?\s*\1\b/)
+          regex.lookahead(/(\w+)(?=\W)[^\n]*\n(?:[^\n]*\n)*?[ \t]*\1\b/)
         ),
         contains: [
           hljs.END_SAME_AS_BEGIN({
@@ -299,7 +299,7 @@ export default function(hljs) {
         match: [
           /class\s+/,
           CLASS_NAME_WITH_NAMESPACE_RE,
-          /\s+<\s+/,
+          /[ \t\n]+<[ \t\n]+/,
           CLASS_NAME_WITH_NAMESPACE_RE
         ]
       },
