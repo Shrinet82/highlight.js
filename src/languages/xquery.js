@@ -320,7 +320,10 @@ export default function(hljs) {
     /'(?:[^'\n]|'')*'/
   );
   // Optional space around `=` (`y = "2"`). The name class stops at space and `=`.
-  const ATTR = regex.concat(/\s+[^\s=>"'/]+/, /\s*=\s*/, ATTR_VALUE);
+  const ATTR = regex.concat(
+    /\s+(?=[^\s=>"'/])/, /[^\s=>"'/]+/,
+    /\s*(?==)/, /=/, /\s*(?=["'])/, ATTR_VALUE
+  );
   const DIRECT = {
     begin: regex.concat(/<[\w._:-]+/, regex.anyNumberOfTimes(ATTR), /\s*>/),
     end: /(\/[\w._:-]+>)/,
