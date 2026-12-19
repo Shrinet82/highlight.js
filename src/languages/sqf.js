@@ -49,7 +49,7 @@ export default function(hljs) {
   // https://community.bistudio.com/wiki/Functions_Library_(Arma_3)#Adding_a_Function
   const FUNCTION = {
     className: 'title',
-    begin: /[a-zA-Z][a-zA-Z_0-9]*_fnc_[a-zA-Z_0-9]+/
+    begin: /(?=([a-zA-Z][a-zA-Z_0-9]*_fnc_[a-zA-Z_0-9]+))\1/
   };
 
   // in SQF strings, quotes matching the start are escaped by adding a consecutive.
@@ -2783,7 +2783,7 @@ export default function(hljs) {
       },
       hljs.inherit(STRINGS, { className: 'string' }),
       {
-        begin: /<[^\n>]*>/,
+        begin: /(?=(<[^\n>]*>))\1/,
         end: /$/,
         illegal: '\\n'
       },
