@@ -112,12 +112,12 @@ export default function(hljs) {
         relevance: 0
       },
       { /* don't color identifiers, but safely catch all identifiers with ' */
-      match: /[a-z_]\w*\'[\w\']*/,
+        match: /(?=([a-z_]\w*\'))\1[\w\']*/,
         relevance: 0
       },
       {
         scope: 'operator',
-        match: /\s+(\|\||\+[\+\.]?|\*[\*\/\.]?|\/[\.]?|\.\.\.|\|>|&&|===?)\s+/,
+        match: /(?=(\s+(?:\|\||\+[\+\.]?|\*[\*\/\.]?|\/[\.]?|\.\.\.|\|>|&&|===?)\s+))\1/,
         relevance: 0
       },      
       hljs.inherit(hljs.APOS_STRING_MODE, {
