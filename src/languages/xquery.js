@@ -316,8 +316,8 @@ export default function(hljs) {
   // XQuery escapes a quote by doubling it. The two alternatives do not overlap
   // with the closer, and neither can cross a newline, so this stays linear.
   const ATTR_VALUE = regex.either(
-    /"(?:[^"\n]|"")*"/,
-    /'(?:[^'\n]|'')*'/
+    /"(?:[^"\n]*"")*[^"\n]*"/,
+    /'(?:[^'\n]*'')*[^'\n]*'/
   );
   // Optional space around `=` (`y = "2"`). The name class stops at space and `=`.
   const ATTR = regex.concat(/\s+[^\s=>"'/]+/, /\s*=\s*/, ATTR_VALUE);
