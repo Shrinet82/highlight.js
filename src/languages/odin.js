@@ -221,7 +221,7 @@ export default function(hljs) {
       {
         match: [
           /\b[A-Za-z_]\w*/,
-          /\s*::\s*/,
+          /\s*?::\s*/,
           /\bproc\b/
         ],
         scope: {
