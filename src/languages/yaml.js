@@ -204,12 +204,12 @@ export default function(hljs) {
       begin: regex.concat(
         /[\|>]/, // | or > indicator
         /([1-9][+-]?|[+-][1-9]?)?/, // optional indent / chomp indicators, either order
-        /(?:[ \t]+#[^\n]*|[ \t]*)\n/, // end of the header line, optionally a comment
-        /(?:[ ]*\n)*/, // leading blank lines
+        /[ \t]*(?:[ \t]#[^\n]*|(?=\n))\n/, // end of the header line, optionally a comment
+        /(?:[ ]+\n|\n)*/, // leading blank lines
         /( +)/, // indent of the first content line (\2)
-        /[^ ][^\n]*\n/, // first non-blank content line
+        /(?:[^ \n][^\n]*\n|\n[^\n]*\n)/, // first non-blank content line
         regex.anyNumberOfTimes(regex.concat(
-          regex.anyNumberOfTimes(/[ ]*\n/), // blank lines between content
+          regex.anyNumberOfTimes(/[ ]+\n|\n/), // blank lines between content
           /\2[^\n]+\n?/ // same indent; final newline optional
         ))
       )
