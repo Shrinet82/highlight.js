@@ -162,7 +162,7 @@ export default function(hljs) {
   const PS_CLASS = {
     className: 'class',
     beginKeywords: 'class enum',
-    end: /\s*[{]/,
+    end: /\s*?[{]/,
     excludeEnd: true,
     relevance: 0,
     contains: [ hljs.TITLE_MODE ]
@@ -171,7 +171,7 @@ export default function(hljs) {
   const PS_FUNCTION = {
     className: 'function',
     begin: /function\s+/,
-    end: /\s*\{|$/,
+    end: /\s*?\{|$/,
     excludeEnd: true,
     returnBegin: true,
     relevance: 0,
@@ -277,7 +277,7 @@ export default function(hljs) {
   // to avoid any possible false-positive collisions!
   const PS_METHODS = {
     scope: 'function',
-    begin: hljs.regex.concat(RETURN_TYPE, /\s*\w+ ?\(/),
+    begin: hljs.regex.concat(RETURN_TYPE, /\s*?\w+ ?\(/),
     end: /$/,
     returnBegin: true,
     contains: [
