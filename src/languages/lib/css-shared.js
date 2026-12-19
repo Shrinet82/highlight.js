@@ -81,7 +81,7 @@ export const MODES = (hljs) => {
     },
     FUNCTION_DISPATCH: {
       className: "built_in",
-      begin: /[\w-]+(?=\()/
+      begin: /(?=([\w-]+)\()\1/
     },
     // url() and Less data-uri() take a quoted string or an unquoted URL token.
     // The name is scoped here so it is not eaten before FUNCTION_DISPATCH, and
@@ -293,7 +293,7 @@ export const FONT_FEATURE_AT_RULE = (hljs, { lineBounded = false } = {}) => ({
     hljs.regex.concat(
       /@/,
       '(?:' + FONT_FEATURE_AT_RULES.join('|') + ')',
-      /(?!\s*[:(])(?=[\s{]|\/\*|$)/
+      /(?!\s{0,}[:(])(?=[\s{]|\/\*|$)/
     )
   ),
   beginScope: 'keyword',
