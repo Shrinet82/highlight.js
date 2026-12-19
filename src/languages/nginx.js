@@ -130,7 +130,7 @@ export default function(hljs) {
       },
       {
         className: 'section',
-        begin: regex.concat(hljs.UNDERSCORE_IDENT_RE + regex.lookahead(/\s+\{/)),
+        begin: regex.concat(/[a-zA-Z_][a-zA-Z0-9_]*/, regex.lookahead(/\s+\{/)),
         relevance: 0
       },
       {
