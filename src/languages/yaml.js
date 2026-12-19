@@ -207,7 +207,7 @@ export default function(hljs) {
         /(?:[ \t]+#[^\n]*|[ \t]*)\n/, // end of the header line, optionally a comment
         /(?:[ ]*\n)*/, // leading blank lines
         /( +)/, // indent of the first content line (\2)
-        /[^ ][^\n]*\n/, // first non-blank content line
+        /[^ \n][^\n]*\n/, // first non-blank content line
         regex.anyNumberOfTimes(regex.concat(
           regex.anyNumberOfTimes(/[ ]*\n/), // blank lines between content
           /\2[^\n]+\n?/ // same indent; final newline optional
