@@ -3328,7 +3328,7 @@ export default function(hljs) {
         JSDOC_TYPE_PARAM_RE,
         /\[?/,
         VALID_IDENTIFIER_RE,
-        /(?: *=[^\n]+?)?\]? *?/
+        /(?: *=[^\n])?\]? *?/
       ],
       scope: {
         1: "doctag",
