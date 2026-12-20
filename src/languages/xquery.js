@@ -316,15 +316,12 @@ export default function(hljs) {
   // XQuery escapes a quote by doubling it. The two alternatives do not overlap
   // with the closer, and neither can cross a newline, so this stays linear.
   const ATTR_VALUE = regex.either(
-    /"(?:[^"\n]|"")*"/,
-    /'(?:[^'\n]|'')*'/
+    /"(?:[^"\n]|"{2})*"/,
+    /'(?:[^'\n]|'{2})*'/
   );
-  // Optional space around `=` (`y = "2"`). Capture the complete attribute in
-  // a lookahead so its internal repetitions cannot backtrack when attributes repeat.
-  const ATTR = regex.concat(
-    /(?=(\s+[^\s=>"'/]+\s*=\s*(?:"(?:[^"\n]|"")*"|'(?:[^'\n]|'')*')))/,
-    /\1/
-  );
+  // Optional space around `=` (`y = "2"`). The attribute name, spacing,
+  // and value use disjoint characters, so repeating attributes stays linear.
+  const ATTR = regex.concat(/\s+[^\s=>"'/]+/, /\s*=\s*/, ATTR_VALUE);
   const DIRECT = {
     begin: regex.concat(/<[\w._:-]+/, regex.anyNumberOfTimes(ATTR), /\s*>/),
     end: /(\/[\w._:-]+>)/,
