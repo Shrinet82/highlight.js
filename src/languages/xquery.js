@@ -319,12 +319,12 @@ export default function(hljs) {
     /"(?:[^"\n]|"")*"/,
     /'(?:[^'\n]|'')*'/
   );
-  // Optional space around `=` (`y = "2"`). The name class stops at space and `=`.
-  // Capture whitespace together with its delimiter so matching cannot backtrack
-  // through possible splits of the whitespace run.
+  // Optional space around `=` (`y = "2"`). Require the attribute name to
+  // start immediately after its whitespace, so whitespace cannot be split
+  // between adjacent attributes and the tag's closing delimiter.
   const ATTR = regex.concat(
-    /\s+[^\s=>"'/]+/,
-    /(?=(\s*)=)\1=(?=(\s*)["'])\2/,
+    /\s+(?=[^\s=>"'/])[^\s=>"'/]+/,
+    /\s*=\s*/,
     ATTR_VALUE
   );
   const DIRECT = {
