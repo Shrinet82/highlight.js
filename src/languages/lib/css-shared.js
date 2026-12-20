@@ -81,8 +81,8 @@ export const MODES = (hljs) => {
     },
     FUNCTION_DISPATCH: {
       scope: "built_in",
-      // The negative lookahead prevents backtracking through the identifier.
-      begin: /[\w-]+(?![\w-])(?=\()/
+      // The following parenthesis makes the identifier match unambiguous.
+      begin: /[\w-]+(?=\()/
     },
     // url() and Less data-uri() take a quoted string or an unquoted URL token.
     // The name is scoped here so it is not eaten before FUNCTION_DISPATCH, and
@@ -293,8 +293,8 @@ export const FONT_FEATURE_AT_RULE = (hljs, { lineBounded = false } = {}) => ({
     /@font-feature-values(?=["'])/,
     hljs.regex.concat(
       /@/,
-      '(?:' + FONT_FEATURE_AT_RULES.join('|') + ')',
-      /(?!\s*(?!\s)[:(])(?=[\s{]|\/\*|$)/
+      '(?:annotation|character-variant|font-feature-values|ornaments|sty(?:leset|listic)|swash)',
+      /(?!\s*[:(])(?=[\s{]|\/\*|$)/
     )
   ),
   beginScope: 'keyword',
