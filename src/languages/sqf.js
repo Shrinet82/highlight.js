@@ -49,7 +49,7 @@ export default function(hljs) {
   // https://community.bistudio.com/wiki/Functions_Library_(Arma_3)#Adding_a_Function
   const FUNCTION = {
     className: 'title',
-    begin: /[a-zA-Z][a-zA-Z_0-9]*/,
+    begin: /[a-zA-Z][a-zA-Z_0-9]*(?![a-zA-Z_0-9])/,
     'on:begin': (match, response) => {
       const name = match[0];
       const marker = name.lastIndexOf('_fnc_');
@@ -2788,7 +2788,12 @@ export default function(hljs) {
       },
       hljs.inherit(STRINGS, { className: 'string' }),
       {
-        begin: /<(?=[^\n>]*>)/,
+        begin: /</,
+        'on:begin': (match, response) => {
+          const lineEnd = match.input.indexOf('\n', match.index);
+          const closingBracket = match.input.indexOf('>', match.index);
+          if (closingBracket === -1 || (lineEnd !== -1 && closingBracket > lineEnd)) response.ignoreMatch();
+        },
         end: /$/,
         illegal: '\\n'
       },
