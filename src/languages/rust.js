@@ -23,7 +23,7 @@ export default function(hljs) {
       /\b/,
       /(?!(?:let|for|while|if|else|match)\b)/,
       IDENT_RE,
-      regex.lookahead(/\s*(?!\s)\()/)
+      regex.lookahead(/\s*(?!\s)\(/))
   };
   const META_COMMENT = [
     hljs.C_LINE_COMMENT_MODE,
