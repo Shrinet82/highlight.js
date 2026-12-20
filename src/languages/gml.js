@@ -3282,7 +3282,7 @@ export default function(hljs) {
    * Regex for a dot separating some LHS and RHS expression with optional whitespace (as this is
    * supported in the engine.)
    */
-  const DOT_ACCESSOR_RE = /\s*\.\s*\b/;
+  const DOT_ACCESSOR_RE = /(?=(\s*))\1\.(?=(\s*))\2\b/;
 
   /**
    * Expressions, which form part of a valid statement.
@@ -3328,7 +3328,7 @@ export default function(hljs) {
         JSDOC_TYPE_PARAM_RE,
         /\[?/,
         VALID_IDENTIFIER_RE,
-        /(?: *=[^\n]+\]?)? */
+        /(?:\]| *=[^\n]+?\])? *?/
       ],
       scope: {
         1: "doctag",
@@ -3477,7 +3477,7 @@ export default function(hljs) {
       match: [
         DOT_ACCESSOR_RE,
         VALID_IDENTIFIER_RE,
-        /\s*(?=\()/
+        /(?=(\s*))\1(?=\()/
       ],
       scope: {
         2: "title.function.invoke"
@@ -3563,7 +3563,7 @@ export default function(hljs) {
     match: [
       /\b/,
       VALID_IDENTIFIER_RE,
-      /\s*(?=:)/
+      /(?=(\s*))\1(?=:)/
     ],
     scope: {
       2: "variable"
@@ -3581,7 +3581,7 @@ export default function(hljs) {
       /function/,
       /\s+/,
       VALID_IDENTIFIER_RE,
-      /\s*(?=\()/
+      /(?=(\s*))\1(?=\()/
     ],
     scope: {
       1: "keyword",
