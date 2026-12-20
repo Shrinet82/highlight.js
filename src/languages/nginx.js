@@ -130,11 +130,17 @@ export default function(hljs) {
       },
       {
         className: 'section',
-        begin: regex.concat(
-          hljs.UNDERSCORE_IDENT_RE,
-          regex.lookahead(/\s/),
-          regex.lookahead(/\s*\{/)
-        ),
+        begin: hljs.UNDERSCORE_IDENT_RE,
+        "on:begin": (match, response) => {
+          const input = match.input;
+          let i = match.index + match[0].length;
+          if (!/\s/.test(input[i])) {
+            response.ignoreMatch();
+            return;
+          }
+          while (i < input.length && /\s/.test(input[i])) i++;
+          if (input[i] !== "{") response.ignoreMatch();
+        },
         relevance: 0
       },
       {
