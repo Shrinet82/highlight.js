@@ -12,7 +12,7 @@ import * as css from "./lib/css-shared.js";
 export default function(hljs) {
   const modes = css.MODES(hljs);
   const { concat, either, lookahead } = hljs.regex;
-  const trivia = /(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*(?=[\r\n]))/;
+  const trivia = /(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\r\n]*(?=[\r\n]))/;
   const block = lookahead(concat(trivia, '*', /\{/));
 
   const AT_MODIFIERS = "and or not only";
