@@ -139,7 +139,7 @@ export default function(hljs) {
       { begin: /-(webkit|moz|ms|o)-/ },
       {
         scope: 'attr',
-        begin: /(?=--[A-Za-z0-9_-]+\s*:)(?:--[A-Za-z0-9_-]+)/,
+        begin: /--[A-Za-z0-9_-]+(?=\s*:)/,
         starts: {
           endsWithParent: true,
           contains: PROPERTY_VALUE_MODES
