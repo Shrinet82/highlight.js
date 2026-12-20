@@ -139,7 +139,7 @@ export default function(hljs) {
       { begin: /-(webkit|moz|ms|o)-/ },
       {
         scope: 'attr',
-        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=[ \t\n]*:)/),
+        begin: hljs.regex.concat(modes.CSS_VARIABLE.match, /(?=(?:[ \t\n]+)?:)/),
         starts: {
           endsWithParent: true,
           contains: PROPERTY_VALUE_MODES
@@ -176,16 +176,16 @@ export default function(hljs) {
         "document",
         concat("namespace",
           negativeLookahead(/[\w-]/),
-          negativeLookahead(/[ \t\n]*[:(]/)),
+          negativeLookahead(/(?:[ \t\n]+)?[:(]/)),
         "page",
         "viewport",
         "host",
         concat("container",
-          negativeLookahead(/[ \t\n]*:/),
-          negativeLookahead(/[ \t\n]*\([ \t\n]*\)/),
+          negativeLookahead(/(?:[ \t\n]+)?:/),
+          negativeLookahead(/(?:[ \t\n]+)?\((?:[ \t\n]+)?\)/),
           lookahead(/[\s(]|\/\*|$/)),
-        concat("layer", negativeLookahead(/[ \t\n]*[:(]/), lookahead(/[\s;{]|\/\*|$/)),
-        concat("starting-style", negativeLookahead(/[ \t\n]*[:(]/), lookahead(/[\s{]|\/[*/]|$/)),
+        concat("layer", negativeLookahead(/(?:[ \t\n]+)?[:(]/), lookahead(/[\s;{]|\/\*|$/)),
+        concat("starting-style", negativeLookahead(/(?:[ \t\n]+)?[:(]/), lookahead(/[\s{]|\/[*/]|$/)),
         { capture: true }
       ),
       /\b/
