@@ -322,7 +322,7 @@ export default function(hljs) {
   // Optional space around `=` (`y = "2"`). The name class stops at space and `=`.
   // Capture the greedy attribute once so the repeated DIRECT pattern cannot
   // backtrack across multiple attribute boundaries.
-  const ATTR = regex.concat(/(?=(/, /\s+[^\s=>"'/]+/, /\s*=\s*/, ATTR_VALUE, /))\1/);
+  const ATTR = regex.concat("(?=(", /\s+[^\s=>"'/]+/, /\s*=\s*/, ATTR_VALUE, "))\\1");
   const DIRECT = {
     begin: regex.concat(/<[\w._:-]+/, regex.anyNumberOfTimes(ATTR), /\s*>/),
     end: /(\/[\w._:-]+>)/,
