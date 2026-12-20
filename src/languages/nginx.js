@@ -132,8 +132,7 @@ export default function(hljs) {
         className: 'section',
         begin: regex.concat(
           hljs.UNDERSCORE_IDENT_RE,
-          regex.lookahead(/\s/),
-          regex.lookahead(/\s*\{/)
+          regex.lookahead(/\s+(?=\{)/)
         ),
         relevance: 0
       },
