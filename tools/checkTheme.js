@@ -192,10 +192,11 @@ function is_light_dark(value) {
 
 function get_colors_from_light_dark(value) {
   const m = String(value).match(
-    /^\s*light-dark\s*\(\s*([^,]+?)\s*,\s*([^)]+?)\s*\)\s*$/i
+    /^\s*light-dark\s*\(\s*([^,]+),\s*([^)]+)\s*\)\s*$/i
   );
   if (!m) throw new Error(`Invalid light-dark(): ${value}`);
-  return [m[1], m[2]];
+  const trimColor = (color) => color.trim() || color.slice(-1);
+  return [trimColor(m[1]), trimColor(m[2])];
 }
 
 function colorSwatch(value) {
