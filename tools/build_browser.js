@@ -122,7 +122,7 @@ async function renderIndex(languages, minify) {
     "common",
     ...Array.from(categoryCounter.keys())
       .filter((category) => !["common", "misc", "all"].includes(category))
-      .sort(),
+      .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
     "misc",
     "all"
   ]
