@@ -96,7 +96,7 @@ async function installDemo(languages, { minify }) {
   const assets = await glob.glob("./demo/*.{js,css}");
   assets.forEach((file) => install(file));
 
-  renderIndex(languages, minify);
+  await renderIndex(languages, minify);
 }
 
 async function renderIndex(languages, minify) {
