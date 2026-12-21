@@ -2,15 +2,16 @@
 const execSync = require('child_process').execSync;
 const fs = require('fs');
 const { performance } = require('perf_hooks');
+const SAFE_PATH = '/usr/local/bin:/usr/bin:/bin';
+
+const childEnv = (overrides = {}) => Object.assign({}, process.env, overrides, { PATH: SAFE_PATH });
 
 const build = () => {
   console.log(`Starting perf tests, building hljs ... `);
   // build node.js version of library with CJS and ESM libraries
   execSync('npm run build', {
     cwd: '.',
-    env: Object.assign(
-      process.env
-    )
+    env: childEnv()
   });
 };
 
@@ -26,10 +27,7 @@ const oneLanguageMarkupTests = (lang) => {
   for (let i = 0; i < 50; i++) {
     execSync('npx mocha ./test/markup', {
       cwd: '.',
-      env: Object.assign(
-        process.env,
-        { ONLY_LANGUAGES: lang }
-      )
+      env: childEnv({ ONLY_LANGUAGES: lang })
     });
   }
 };
@@ -37,17 +35,14 @@ const oneLanguageMarkupTests = (lang) => {
 const oneLanguageCheckAutoDetect = (lang) => {
   for (let i = 0; i < 50; i++) {
     execSync('node ./tools/checkAutoDetect.js', {
-      env: Object.assign(
-        process.env,
-        { ONLY_LANGUAGES: lang }
-      )
+      env: childEnv({ ONLY_LANGUAGES: lang })
     });
   }
 };
 
 const globalCheckAutoDetect = () => {
   for (let i = 0; i < 5; i++) {
-    execSync('node ./tools/checkAutoDetect.js');
+    execSync('node ./tools/checkAutoDetect.js', { env: childEnv() });
   }
 };
 
