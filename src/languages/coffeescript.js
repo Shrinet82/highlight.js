@@ -156,7 +156,9 @@ export default function(hljs) {
       { match: [
         /class\s+/,
         JS_IDENT_RE,
-        /\s+extends\s+/,
+        /\s+/,
+        /extends/,
+        /\s+/,
         JS_IDENT_RE
       ] },
       { match: [
@@ -166,7 +168,7 @@ export default function(hljs) {
     ],
     scope: {
       2: "title.class",
-      4: "title.class.inherited"
+      6: "title.class.inherited"
     },
     keywords: KEYWORDS
   };
