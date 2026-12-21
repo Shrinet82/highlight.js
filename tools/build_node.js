@@ -90,7 +90,7 @@ async function buildNodeHighlightJS(options) {
   output.footer = "highlight.HighlightJS = highlight;\nhighlight.default = highlight;";
   await rollupWrite(input, output);
   if (options.esm) {
-    buildESMStub("core");
+    await buildESMStub("core");
   }
 }
 
