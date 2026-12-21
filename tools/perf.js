@@ -2,7 +2,7 @@
 const execSync = require('child_process').execSync;
 const fs = require('fs');
 const { performance } = require('perf_hooks');
-const SAFE_PATH = '/usr/local/bin:/usr/bin:/bin';
+const SAFE_PATH = '/usr/bin:/bin';
 
 const childEnv = (overrides = {}) => Object.assign({}, process.env, overrides, { PATH: SAFE_PATH });
 
