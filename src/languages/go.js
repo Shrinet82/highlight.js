@@ -105,7 +105,7 @@ export default function(hljs) {
   // it is never seen; only a parenthesized group directly followed by
   // `name(` qualifies, so a plain function's argument list is unaffected
   const RECEIVER = hljs.inherit(PARAMS, {
-    begin: regex.concat(/\(/, regex.lookahead(/[^)]+\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/)),
+    begin: regex.concat(/\(/, regex.lookahead(/[^)][^)]*\)\s*(?!func\b)[a-zA-Z_]\w*\s*\(/)),
     endsParent: false
   });
   return {
