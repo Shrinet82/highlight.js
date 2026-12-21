@@ -14,7 +14,16 @@ if (!file) {
 }
 
 const languageDir = fs.realpathSync(path.resolve(__dirname, "../src/languages"));
-const target = fs.realpathSync(file);
+const requested = path.resolve(file);
+const targetName = fs.readdirSync(languageDir).find((name) =>
+  path.resolve(languageDir, name) === requested
+);
+if (!targetName) {
+  console.error("grammar file must be inside src/languages");
+  process.exit(1);
+}
+const candidate = path.join(languageDir, targetName);
+const target = fs.realpathSync(candidate);
 const relative = path.relative(languageDir, target);
 if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
   console.error("grammar file must be inside src/languages");
