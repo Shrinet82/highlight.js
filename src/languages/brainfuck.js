@@ -21,7 +21,7 @@ export default function(hljs) {
         {
           contains: [
             {
-              match: /[ ]+[^\[\]\.,\+\-<> \r\n]/,
+              match: /[ ](?:(?=[ ])[ ])*[^\[\]\.,\+\-<> \r\n]/,
               relevance: 0
             }
           ],
