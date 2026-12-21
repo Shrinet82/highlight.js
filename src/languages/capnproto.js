@@ -60,9 +60,9 @@ export default function(hljs) {
       ] },
       { match: [
         /extends/,
-        /\s*\(/,
+        /\(|\s+\(/,
         hljs.IDENT_RE,
-        /\s*\)/
+        /\)|\s+\)/
       ] }
     ],
     scope: {
