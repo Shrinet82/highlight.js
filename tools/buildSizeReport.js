@@ -182,6 +182,6 @@ async function createReport() {
   return md;
 }
 
-(async () => {
+void (async () => {
   console.log(await createReport());
 })();
