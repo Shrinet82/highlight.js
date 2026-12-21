@@ -60,7 +60,7 @@ export default function(hljs) {
 
   const DOUBLE_QUOTED_ID_REGEX = /""|"[^"]+"/;
   const SINGLE_QUOTED_ID_REGEX = /''|'[^']+'/;
-  const BRACKET_QUOTED_ID_REGEX = /\[\]|\[[^\]]+\]/;
+  const BRACKET_QUOTED_ID_REGEX = /\[\]|\[(?=[^\]]+\])[^\]]+\]/;
   const PLAIN_ID_REGEX = /[^\s!"#%&'()*+,.\/;<=>@\[\\\]^`{|}~]+/;
   const PATH_DELIMITER_REGEX = /(\.|\/)/;
   const ANY_ID = regex.either(
