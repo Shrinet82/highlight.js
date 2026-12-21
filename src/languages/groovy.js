@@ -27,7 +27,7 @@ export default function(hljs) {
         contains: [
           {
             // eat up @'s in emails to prevent them to be recognized as doctags
-            begin: /\w+@/,
+            begin: /[A-Za-z0-9_]+@/,
             relevance: 0
           },
           {
