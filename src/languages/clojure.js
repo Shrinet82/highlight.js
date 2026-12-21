@@ -56,8 +56,10 @@ export default function(hljs) {
       { match: /[-+]?0[xX][0-9a-fA-F]+N?/ }, // hexadecimal                 // 0x2a
       { match: /[-+]?0[0-7]+N?/ }, // octal                       // 052
       { match: /[-+]?[1-9][0-9]?[rR][0-9a-zA-Z]+N?/ }, // variable radix from 2 to 36 // 2r101010, 8r52, 36r16
-      { match: /[-+]?[0-9]+\/[0-9]+N?/ }, // ratio                       // 1/2
-      { match: /[-+]?[0-9]+((\.[0-9]*([eE][+-]?[0-9]+)?M?)|([eE][+-]?[0-9]+M?|M))/ }, // float        // 0.42 4.2E-1M 42E1 42M
+      { match: /[-+]?[0-9]+(?=\/)\/[0-9]+N?/ }, // ratio                       // 1/2
+      { match: /[-+]?[0-9]+\.[0-9]*([eE][+-]?[0-9]+)?M?/ }, // decimal float
+      { match: /[-+]?[0-9]+[eE][+-]?[0-9]+M?/ }, // exponent float
+      { match: /[-+]?[0-9]+M/ }, // M-suffixed float
       { match: /[-+]?([1-9][0-9]*|0)N?/ }, // int (don't match leading 0) // 42 42N
     ]
   };
