@@ -18,7 +18,9 @@ const Table = require('cli-table');
 const getDefaultHeader = () => ({
   ...require('../package.json'),
   git_sha: child_process
-    .execSync("git rev-parse --short=10 HEAD")
+    .execSync("git rev-parse --short=10 HEAD", {
+      env: { PATH: "/usr/bin:/bin" }
+    })
     .toString().trim()
 });
 function buildHeader(args = getDefaultHeader()) {
