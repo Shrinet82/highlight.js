@@ -101,7 +101,7 @@ export default function(hljs) {
       // attribute=value
       {
         // > is to avoid matches with => in other grammars
-        begin: /[\w-]+=([^\s{}[\]()>]+)/,
+        begin: /[\w-]+=(?=[^\s{}[\]()>])/,
         relevance: 0,
         returnBegin: true,
         contains: [
