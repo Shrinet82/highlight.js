@@ -44,7 +44,8 @@ export default function(hljs) {
     end: /\)/,
     contains: [
       {
-        begin: /\w+\s*=/,
+        // Atomic \w+ matching prevents super-linear backtracking before `=`.
+        begin: /(?=(\w+))\1\s*=/,
         end: /\s+/,
         returnBegin: true,
         endsWithParent: true,
