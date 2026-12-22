@@ -116,7 +116,7 @@ export default function(hljs) {
   // take default attr rule and extend it to support optionals
   const OPTIONAL_KEY_OR_ARGUMENT = Object.assign({},
     ATTRIBUTE_HIGHLIGHT,
-    { match: regex.concat(IDENT_RE, regex.lookahead(/\s*\?:/)) }
+    { match: regex.concat(IDENT_RE, regex.lookahead(/(?=(\s*))\1\?:/)) }
   );
   tsLanguage.exports.PARAMS_CONTAINS.push([
     tsLanguage.exports.CLASS_REFERENCE, // class reference for highlighting the params types
@@ -165,7 +165,7 @@ export default function(hljs) {
       /function/,
       /\s+/,
       IDENT_RE,
-      /(?=\s*<)/
+      /(?=(?=(\s*))\1<)/
     ]
   });
   functionDeclaration.contains.unshift(TYPE_PARAMETERS);
