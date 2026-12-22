@@ -617,7 +617,8 @@ export default function(hljs) {
   };
 
   const FUNCTION_CALL = {
-    match: regex.concat(/\b/, regex.either(...FUNCTIONS), /\s*\(/),
+    // Atomic whitespace consumption avoids quadratic backtracking.
+    match: regex.concat(/\b/, regex.either(...FUNCTIONS), /(?=(\s*))\1\(/),
     relevance: 0,
     keywords: { built_in: FUNCTIONS }
   };
