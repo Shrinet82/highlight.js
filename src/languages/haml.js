@@ -44,7 +44,7 @@ export default function(hljs) {
     end: /\)/,
     contains: [
       {
-        begin: /\w+\s*=/,
+        begin: /(?=(\w+))\1\s*=/,
         end: /\s+/,
         returnBegin: true,
         endsWithParent: true,
