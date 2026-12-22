@@ -156,7 +156,7 @@ export default function(hljs) {
       { match: [
         /class\s+/,
         JS_IDENT_RE,
-        /\s+extends\s+/,
+        /\s+extends(?=\s)\s*/,
         JS_IDENT_RE
       ] },
       { match: [
