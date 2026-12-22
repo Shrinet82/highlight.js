@@ -443,7 +443,7 @@ export default function(hljs) {
         relevance: 0
       },
       {
-        match: regex.concat(/[<,]\s*/, regex.either(...RANGE_CONSTRAINTS), /\s*=/),
+        match: regex.concat(/[<,](?=(\s*))\1/, regex.either(...RANGE_CONSTRAINTS), /(?=(\s*))\2=/),
         keywords: RANGE_CONSTRAINTS
       },
       {
@@ -456,7 +456,7 @@ export default function(hljs) {
           /~\s*/,
           regex.either(...DISTRIBUTIONS),
           /(?:\(\))/,
-          /\s*T(?=\s*\[)/
+          /(?=(\s*))\1T(?=(?=(\s*))\2\[)/
         ],
         scope: {
           2: "built_in",
@@ -474,7 +474,7 @@ export default function(hljs) {
         begin: [
           /~/,
           /\s*/,
-          regex.concat(regex.either(...DISTRIBUTIONS), /(?=\s*[\(.*\)])/)
+          regex.concat(regex.either(...DISTRIBUTIONS), /(?=(?=(\s*))\1[\(.*\)])/)
         ],
         scope: { 3: "built_in" }
       },
@@ -482,7 +482,7 @@ export default function(hljs) {
         // highlights user defined distributions after ~
         begin: [
           /~/,
-          /\s*\w+(?=\s*[\(.*\)])/
+          /(?=(\s*))\1(?=(\w+))\2(?=(?=(\s*))\3[\(.*\)])/
         ],
         scope: { 2: "title.function" }
       },
