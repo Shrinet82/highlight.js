@@ -126,8 +126,8 @@ export default function(hljs) {
             scope: 'built_in'
           },
           {
-            begin: /[a-z-]+(?=:)/,
-            className: "attribute"
+            begin: /(?=([a-z-]+))\1(?=:)/,
+            scope: "attribute"
           },
           VARIABLE,
           hljs.QUOTE_STRING_MODE,
