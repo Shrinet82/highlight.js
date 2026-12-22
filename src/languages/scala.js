@@ -122,7 +122,7 @@ export default function(hljs) {
     begin: [
       /^\s*/, // Is first token on the line
       'extension',
-      /\s+(?=[[(])/, // followed by at least one space and `[` or `(`
+      /(?=(\s+))\1(?=[[(])/, // Atomically consume whitespace before `[` or `(`.
     ],
     beginScope: { 2: "keyword", }
   };
