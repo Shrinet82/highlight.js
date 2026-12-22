@@ -21,7 +21,8 @@ export const SHEBANG = (opts = {}) => {
   if (opts.binary) {
     opts.begin = regex.concat(
       beginShebang,
-      /.*\b/,
+      // Unroll word/non-word runs to avoid backtracking through `.*`.
+      /(?:(?!\w).)*(?:\w+(?:(?!\w).)+)*\w*\b/,
       opts.binary,
       /\b.*/);
   }
@@ -99,8 +100,8 @@ export const COMMENT = function(begin, end, modeOptions = {}) {
     "it",
     "on",
     // note: this is not an exhaustive list of contractions, just popular ones
-    /[A-Za-z]+['](d|ve|re|ll|t|s|n)/, // contractions - can't we'd they're let's, etc
-    /[A-Za-z]+[-][a-z]+/, // `no-way`, etc.
+    /(?=([A-Za-z]+))\1['](?:d|ve|re|ll|t|s|n)/, // contractions - can't we'd they're let's, etc
+    /(?=([A-Za-z]+))\1-[a-z]+/, // `no-way`, etc.
     /[A-Za-z][a-z]{2,}/ // allow capitalized words at beginning of sentences
   );
   // looking like plain text, more likely to be a comment
@@ -123,7 +124,7 @@ export const COMMENT = function(begin, end, modeOptions = {}) {
 
       begin: regex.concat(
         /[ ]+/, // necessary to prevent us gobbling up doctags like /* @author Bob Mcgill */
-        '(',
+        '(?:',
         ENGLISH_WORD,
         /[.]?[:]?([.][ ]|[ ])/,
         '){3}') // look for 3 words in a row
