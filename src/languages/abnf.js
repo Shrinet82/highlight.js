@@ -54,7 +54,7 @@ export default function(hljs) {
 
   const RULE_DECLARATION = {
     scope: "attribute",
-    match: regex.concat(IDENT, /(?=\s*=)/)
+    match: regex.concat(IDENT, /(?=\s*?=)/)
   };
 
   const ASSIGNMENT = {
