@@ -40,21 +40,21 @@ export default function(hljs) {
     variants: [
       {
         // #YYYY-MM-DD# (ISO-Date) or #M/D/YYYY# (US-Date)
-        begin: regex.concat(/# */, regex.either(YYYY_MM_DD, MM_DD_YYYY), / *#/) },
+        begin: regex.concat(/# *(?=\d)/, regex.either(YYYY_MM_DD, MM_DD_YYYY), / *(?=#)#/) },
       {
         // #H:mm[:ss]# (24h Time)
-        begin: regex.concat(/# */, TIME_24H, / *#/) },
+        begin: regex.concat(/# *(?=\d)/, TIME_24H, / *(?=#)#/) },
       {
         // #h[:mm[:ss]] A# (12h Time)
-        begin: regex.concat(/# */, TIME_12H, / *#/) },
+        begin: regex.concat(/# *(?=\d)/, TIME_12H, / *(?=#)#/) },
       {
         // date plus time
         begin: regex.concat(
-          /# */,
+          /# *(?=\d)/,
           regex.either(YYYY_MM_DD, MM_DD_YYYY),
           / +/,
           regex.either(TIME_12H, TIME_24H),
-          / *#/
+          / *(?=#)#/
         ) }
     ]
   };
@@ -104,7 +104,7 @@ export default function(hljs) {
   const DIRECTIVES = {
     scope: 'meta.preprocessor',
     // TODO: Use multi-class for indentation once available
-    begin: /[\t ]*#(const|disable|else|elseif|enable|end|externalsource|if|region)\b/,
+    begin: /[\t ]*(?=#)#(const|disable|else|elseif|enable|end|externalsource|if|region)\b/,
     end: /$/,
     keywords: { keyword:
         'const disable else elseif enable end externalsource if region then' },
